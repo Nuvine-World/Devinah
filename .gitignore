@@ -211,3 +211,10 @@ __marimo__/
 !/data/**/
 !/data/**/.gitkeep
 
+
+# Local environment overrides; keep configuration templates trackable.
+.env.*
+!.env.example
+
+# Isolated local developer tools (including Poetry).
+.tools/

@@ -78,7 +78,9 @@ async def check_readiness(settings: Settings, client: httpx.AsyncClient) -> Read
     dependencies = {"database": database, "ollama": ollama}
     return ReadinessResponse(
         status=(
-            "ready" if all(item.status == "ready" for item in dependencies.values()) else "not_ready"
+            "ready"
+            if all(item.status == "ready" for item in dependencies.values())
+            else "not_ready"
         ),
         dependencies=dependencies,
     )

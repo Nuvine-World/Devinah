@@ -61,7 +61,8 @@ def test_database_checks_extension(monkeypatch, row, expected):
 
 def test_database_failure_does_not_expose_credentials(monkeypatch):
     monkeypatch.setattr(
-        psycopg.AsyncConnection, "connect",
+        psycopg.AsyncConnection,
+        "connect",
         AsyncMock(side_effect=psycopg.OperationalError("password=private connection failed")),
     )
     result = asyncio.run(check_database(Settings(_env_file=None)))

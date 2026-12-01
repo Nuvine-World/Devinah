@@ -1,78 +1,137 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { fetchReadiness } from "./lib/api";
-import type { Readiness } from "./types/health";
+import { useCallback, useEffect, useState } from "react";
+import { Compare } from "./features/compare/Compare.tsx";
+import { SignIn, WaitlistConfirmation } from "./features/auth/SignIn.tsx";
+import { Library } from "./features/library/Library.tsx";
+import { PaperView } from "./features/paper/PaperView.tsx";
+import { Settings } from "./features/settings/Settings.tsx";
+import { Topics } from "./features/topics/Topics.tsx";
+import { api, UNAUTHORIZED_EVENT } from "./lib/http.ts";
+import { navigate, parseRoute } from "./lib/route.ts";
+import type { Route } from "./lib/route.ts";
+import type { IndexStatus, ModelSettings, Session } from "./types/api.ts";
+
+const PROVIDER_NAME = { ollama: "Ollama", anthropic: "Claude", openai: "ChatGPT" } as const;
+const SELECTION_KEY = "devinah:selected";
+const LIBRARY_HOME = { view: "library", q: "", sort: "relevance", topic: null } as const;
+
+export function modelLabel(settings: ModelSettings | null): string | null {
+  if (!settings || settings.provider === "none") return null;
+  const model = settings[`${settings.provider}_model`];
+  return model ? `${PROVIDER_NAME[settings.provider]} · ${model}` : null;
+}
+
+function readSelection(key: string): string[] {
+  try {
+    const value: unknown = JSON.parse(sessionStorage.getItem(key) ?? "[]");
+    return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string").slice(0, 4) : [];
+  } catch {
+    return [];
+  }
+}
 
 export function App() {
-  const [report, setReport] = useState<Readiness | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const active = useRef<AbortController | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [bootError, setBootError] = useState("");
+  const [route, setRoute] = useState<Route>(() => parseRoute(location.hash));
 
-  const refresh = useCallback(async () => {
-    active.current?.abort();
-    const controller = new AbortController();
-    active.current = controller;
-    setLoading(true);
-    setError(null);
-    setReport(null);
-    const timeout = setTimeout(() => controller.abort("timeout"), 35000);
-    try {
-      const result = await fetchReadiness(controller.signal);
-      if (!controller.signal.aborted) setReport(result);
-    } catch {
-      if (controller.signal.reason === "timeout") {
-        setError("The connection check timed out. Check the local services and try again.");
-      } else if (!controller.signal.aborted) {
-        setError("Cannot reach the Devinah API. Start the backend, then check again.");
-      }
-    } finally {
-      clearTimeout(timeout);
-      if (active.current === controller) setLoading(false);
-    }
+  useEffect(() => {
+    const onHash = () => setRoute(parseRoute(location.hash));
+    addEventListener("hashchange", onHash);
+    return () => removeEventListener("hashchange", onHash);
   }, []);
 
   useEffect(() => {
-    void refresh();
-    return () => active.current?.abort();
-  }, [refresh]);
+    api<Session>("/api/auth/session").then(setSession).catch((reason: unknown) => {
+      setBootError(reason instanceof Error ? reason.message : "Cannot reach the backend.");
+    });
+    const signedOut = () => {
+      navigate(LIBRARY_HOME);
+      setSession((current) => (current ? { ...current, user: null } : current));
+    };
+    addEventListener(UNAUTHORIZED_EVENT, signedOut);
+    return () => removeEventListener(UNAUTHORIZED_EVENT, signedOut);
+  }, []);
 
-  const status = loading ? "Checking connection" : error ? "API unavailable" :
-    report?.status === "ready" ? "Local services ready" : "Setup needed";
+  async function signOut() {
+    await api("/api/auth/logout", { method: "POST" });
+    navigate(LIBRARY_HOME);
+    setSession((current) => (current ? { ...current, user: null } : current));
+  }
 
-  return (
-    <div className="workspace">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="Devinah home"><span className="brand-mark">d.</span>devinah</a>
-        <span className="local-label">LOCAL RESEARCH WORKSPACE</span>
-      </header>
-      <main>
-        <section className="intro">
-          <p className="eyebrow">READ. UNDERSTAND. REPRODUCE.</p>
-          <h1>Good research starts<br />with the evidence.</h1>
-          <p className="lede">A home for your papers, the questions they raise, and the details that make a method reproducible.</p>
-        </section>
-        <section className="connection" aria-labelledby="connection-title" aria-busy={loading}>
-          <div className="connection-heading">
-            <div><p className="eyebrow">YOUR WORKSPACE</p><h2 id="connection-title">Local connection</h2></div>
-            <button onClick={() => void refresh()} disabled={loading}>{loading ? "Checking…" : "Check again"}</button>
-          </div>
-          <p className={`status ${report?.status === "ready" ? "ready" : ""}`} role="status">{status}</p>
-          {error && <p role="alert" className="error">{error}</p>}
-          {report && <dl className="dependencies">
-            {Object.entries(report.dependencies).map(([name, value]) => <div key={name}>
-              <dt>{name === "database" ? "Paper storage" : "Local language model"}<span>{value.status === "ready" ? "Ready" : "Needs attention"}</span></dt>
-              <dd>{value.detail}</dd>
-            </div>)}
-          </dl>}
-          <p className="note">The application foundation is in place. Paper uploads, Q&A, and reproduction planning are coming next.</p>
-        </section>
-        <section className="roadmap" aria-label="Planned research workflows">
-          <article><span className="step">01 / EXPLORE</span><h3>Understand your papers</h3><p>Ask questions and follow each answer back to its source.</p></article>
-          <article><span className="step">02 / CONNECT</span><h3>Compare the evidence</h3><p>See where methods agree, differ, or leave questions open.</p></article>
-          <article><span className="step">03 / PLAN</span><h3>Make reproduction actionable</h3><p>Turn reported methods and missing details into a reviewable plan.</p></article>
-        </section>
-      </main>
-      <footer>Devinah <span>Evidence before assumptions.</span></footer>
-    </div>
-  );
+  if (bootError) {
+    return <div className="boot"><p className="error">{bootError}</p>
+      <p className="small" style={{ marginTop: 8 }}>Start the backend (see README, step 5), then reload.</p></div>;
+  }
+  if (!session) return <p className="boot">Loading…</p>;
+  if (!session.user) {
+    if (route.view === "waitlist") return <WaitlistConfirmation />;
+    return <SignIn session={session} onSignedIn={(name) => setSession({ ...session, user: { username: name } })} />;
+  }
+
+  return <Workspace key={session.user.username} username={session.user.username}
+    route={route.view === "waitlist" ? LIBRARY_HOME : route} onSignOut={signOut} />;
+}
+
+function Workspace({ username, route, onSignOut }: {
+  username: string; route: Exclude<Route, { view: "waitlist" }>; onSignOut: () => Promise<void>;
+}) {
+  const selectionKey = `${SELECTION_KEY}:${username}`;
+  const [model, setModel] = useState<ModelSettings | null>(null);
+  const [selected, setSelected] = useState<string[]>(() => readSelection(selectionKey));
+  const [index, setIndex] = useState<IndexStatus | null>(null);
+  const [signOutError, setSignOutError] = useState("");
+
+  useEffect(() => {
+    api<ModelSettings>("/api/settings/model").then(setModel).catch(() => setModel(null));
+    api<IndexStatus>("/api/library/status").then(setIndex).catch(() => undefined);
+  }, []);
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(selectionKey, JSON.stringify(selected));
+    } catch {
+      // Private browsing can block storage; selection then lasts for this page only.
+    }
+  }, [selected, selectionKey]);
+
+  const toggle = useCallback((id: string) => {
+    setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id].slice(0, 4)));
+  }, []);
+
+  function signOut() {
+    setSignOutError("");
+    void onSignOut().catch(() => setSignOutError("Could not sign out. Try again."));
+  }
+
+  const label = modelLabel(model);
+  const current = route.view;
+  return <div className="shell">
+    <aside className="rail">
+      <a className="wordmark" href="#/library"><strong>Devinah</strong><span>Reading room</span></a>
+      <nav aria-label="Main">
+        <a href="#/library" aria-current={current === "library" || current === "paper" ? "page" : undefined}>
+          Library {index && <span className="count">{index.total}</span>}</a>
+        <a href="#/topics" aria-current={current === "topics" ? "page" : undefined}>Topics</a>
+        <a href={selected.length ? `#/compare?ids=${selected.join(",")}` : "#/compare"} aria-current={current === "compare" ? "page" : undefined}>
+          Compare {selected.length > 0 && <span className="count">{selected.length}</span>}</a>
+        <a href="#/settings" aria-current={current === "settings" ? "page" : undefined}>Profile settings</a>
+      </nav>
+      <footer>
+        <div>Model</div>
+        <div className="model">{label ?? "None · NLP only"}</div>
+        <div className="who"><span>{username}</span><button className="link" onClick={signOut}>Sign out</button></div>
+        {signOutError && <p className="error" role="alert">{signOutError}</p>}
+      </footer>
+    </aside>
+    <main>
+      {route.view === "library" && <Library q={route.q} sort={route.sort} topic={route.topic} selected={selected}
+        onToggle={toggle} onClear={() => setSelected([])} onIndexed={setIndex}
+        onCompare={() => navigate({ view: "compare", ids: selected })} />}
+      {route.view === "paper" && <PaperView id={route.id} tab={route.tab} page={route.page} model={label} />}
+      {route.view === "compare" && <Compare ids={route.ids.length ? route.ids : selected} model={label}
+        onClear={() => { setSelected([]); navigate({ view: "compare", ids: [] }); }} />}
+      {route.view === "topics" && <Topics />}
+      {route.view === "settings" && <Settings username={username} onSaved={setModel} onSignOut={signOut} />}
+    </main>
+  </div>;
 }

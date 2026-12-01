@@ -17,6 +17,9 @@ ENV DEVINAH_LIBRARY_DIR=/app/data/knowledge_base \
     DEVINAH_ALLOW_REGISTRATION=true
 RUN mkdir -p /app/data/knowledge_base /app/data/.devinah
 
+# Small demo library (the full collection is not published).
+COPY --chown=user demo_library/ /app/data/knowledge_base/
+
 # Render injects PORT; default for local runs.
 ENV PORT=10000
 EXPOSE 10000

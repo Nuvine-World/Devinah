@@ -2,7 +2,7 @@
     "rewrites": [
         {
             "source": "/api/:path*",
-            "destination": "https://devinah-api.onrender.com/api/:path*"
+            "destination": "https://devinah.onrender.com/api/:path*"
         },
         {
             "source": "/((?!api/).*)",

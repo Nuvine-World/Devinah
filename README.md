@@ -4,14 +4,43 @@ A local, evidence-grounded research assistant for understanding papers and plann
 
 ## What works now
 
-The first demo connects a React/TypeScript interface to a FastAPI backend and checks PostgreSQL/pgvector and Ollama model availability. It includes typed configuration, health endpoints, unit tests, and an opt-in integration test. Paper uploads, PDF parsing, Q&A, and reproducibility audits are not implemented yet.
+Sign in to work with your private library. The existing collection in `data/knowledge_base/` belongs to `monika` by default. Other accounts start with empty libraries and can upload PDFs up to 64 MiB. Everything below runs with Python NLP alone. A language model is optional and only writes prose over passages that have already been found.
+
+| Feature | How it works |
+| --- | --- |
+| Accounts | Username/password sign-in for provisioned accounts, HttpOnly session cookies, and an email waitlist for new visitors. |
+| Document structure | PyMuPDF reads title, first author, year, abstract, author keywords, numbered/IEEE headings, figure and table captions, table cells (on demand), and references. Every chunk keeps its section and 1-based physical page. |
+| Ask | A trained intent classifier routes the question; BM25 finds passages; the answer is quoted with page links. If nothing in the paper covers the question, the answer is **Insufficient evidence**. With a model, every sentence must cite a passage; invalid citations are removed and unsupported sentences are marked. |
+| Explain | Glossary match plus defining passages; a model may add general background, which is labelled as not from the paper. |
+| Compare | 2–4 papers; evidence for each aspect (problem, method, data, results, limitations) and each reported setting is gathered from each paper separately. |
+| Flashcards | From reported settings, abbreviations, definitions and key sentences (or model-written cards whose sources are checked). CSV export. |
+| Reproducibility audit | Datasets, splits, architecture, backbone, model size, input, augmentation, preprocessing, optimizer, learning rate, schedule, batch size, weight decay, training length, hardware, framework, seeds, code, metrics, protocol, baselines. Each is labelled verified, ambiguous, contradictory or not found, with the sentence and page it came from. A model can review the labels using only those sentences. |
+| Checklist | Editable per user and saved automatically. Values reported by the authors are kept apart from suggested defaults, which are marked as assumptions. Markdown export. |
+
+### The five NLP features (no language model)
+
+1. **Library search** — plain-language queries such as `lidar camera calibration by Geiger since 2012` are parsed into keywords, a fuzzy-matched first author (RapidFuzz) and a year range, then ranked with BM25 over NLTK-stemmed text. Title, keywords and abstract count more than the body, so focused papers beat surveys that merely mention a term. Sort by relevance, keywords matched then first author, first author, year, title, or primary keyword.
+2. **Topics** — an NMF topic model trained on the library's TF-IDF matrix. Near-identical PDFs are detected and left out of training, and flagged in the library.
+3. **Related papers** — LSA (TruncatedSVD) similarity with the shared terms that explain it, plus "cites / cited by" links found by fuzzy-matching each paper's reference list against the library's titles.
+4. **Key sentences** — TextRank (NetworkX PageRank over sentence similarity) with near-duplicate removal; each sentence is quoted with its page.
+5. **Glossary** — Schwartz–Hearst abbreviation detection and definitional sentences whose subject spaCy parses as a noun phrase.
+
+Supporting models: YAKE key phrases, a TF-IDF + logistic-regression question classifier trained on labelled examples in `nlp/intent.py`, and spaCy PhraseMatcher gazetteers for datasets and metrics.
+
+### Language models (optional)
+
+Open **Profile settings** and choose Claude or ChatGPT. Paste your Anthropic or OpenAI API key, choose **Check key and list models**, select a model, and save. You can replace or remove a saved key from the same screen. The backend encrypts keys per account and returns only a four-character hint. Claude and ChatGPT receive passages relevant to each request. If a model call fails, the NLP result is shown with a note. You can also use a local Ollama model or keep the default NLP-only mode.
+
+### Indexing and storage
+
+On startup the API parses the owner's library in a background process pool (about 30 s for 200 PDFs on a laptop) and caches each parse under `data/.devinah/cache/`. Each other account has its own PDFs and cache under `data/.devinah/libraries/`. Accounts, sessions, waitlist entries, model settings, and checklists live in SQLite at `data/.devinah/devinah.sqlite3`, so the app does not need Docker. PostgreSQL/pgvector stays the target for the evidence catalog described below. Scanned PDFs without a text layer can only match by filename.
 
 ## Prerequisites
 
 - Python 3.11–3.14.
 - Node.js 22.12 or newer and npm.
-- Docker Desktop, installed and running, for PostgreSQL with pgvector.
-- Ollama, installed on the host.
+- Optional: Docker Desktop (PostgreSQL with pgvector) for the readiness check and the planned evidence catalog.
+- Optional: Ollama, for a local language model.
 
 The commands below use macOS/Linux shell syntax. On Windows, virtual-environment executables are under `Scripts/` instead of `bin/`, and environment-variable commands differ. Initial package, container-image, and model downloads need internet access.
 
@@ -54,7 +83,9 @@ npm --prefix frontend ci
 
 **Expected:** installation completes without errors. Poetry installs the backend into `backend/.venv/`; npm installs frontend dependencies into `frontend/node_modules/`.
 
-Poetry itself is isolated in `.tools/poetry/`. Commands use its explicit path so no Poetry PATH setup is required. Dependency versions are recorded in `backend/poetry.lock` and `frontend/package-lock.json`. Keep both lockfiles in version control; keep environments and dependencies ignored.
+Poetry itself is isolated in `.tools/poetry/`. Commands use its explicit path so no Poetry PATH setup is required. Dependency versions are recorded in `backend/poetry.lock` and `frontend/package-lock.json`. Keep both lockfiles in version control; keep environments and dependencies ignored. The lockfile includes the spaCy English model (`en_core_web_sm`), downloaded from the spaCy GitHub releases during install.
+
+If `.venv/bin/python` or `.tools/poetry/bin/poetry` fails with "permission denied", the virtual environments were copied without their symlinks (for example, by a sync tool). Delete `backend/.venv` and `.tools/poetry`, then repeat this step.
 
 ### 3. Start PostgreSQL with pgvector
 
@@ -86,9 +117,9 @@ docker compose -f infra/compose.yaml exec database \
 
 The database binds to `127.0.0.1:5432` and stores its contents in a named Docker volume. Initialization SQL runs automatically only when that volume is first created.
 
-### 4. Start Ollama and download the model
+### 4. Optional: start Ollama and download a model
 
-Check whether Ollama is running:
+Skip this step if you will use no model, Claude, or ChatGPT. Check whether Ollama is running:
 
 ```sh
 ollama list
@@ -138,9 +169,16 @@ npm --prefix frontend run dev
 
 Leave this terminal running and open <http://127.0.0.1:5173>.
 
-**Expected:** the interface shows **Local services ready**, with both **Paper storage** and **Local language model** marked **Ready**. Click **Check again** to verify that refresh works.
+**Expected:** a sign-in page with a **Create an account** link that opens the waitlist form. Each submission saves an email and timestamp in SQLite. Existing accounts keep their credentials. On a fresh local install, create the owner from the repository root using the command below and enter the password at the prompts.
 
-The current readiness check confirms that the configured model is available in Ollama. It does not run inference or establish generation quality or memory requirements.
+```sh
+cd backend
+.venv/bin/python -m devinah.core.accounts --create monika
+```
+
+After signing in, the **Library** shows your PDFs. A progress line appears while the index is built. For remote setup and data persistence, see the [deployment guide](docs/DEPLOY_FREE.md).
+
+The readiness check below confirms that PostgreSQL and the configured Ollama model are available. The app itself works without either; `/api/ready` reporting 503 does not stop the interface.
 
 ## Test the application
 
@@ -224,6 +262,17 @@ Backend settings live in ignored `backend/.env`; environment variables override 
 | `DEVINAH_OLLAMA_MODEL` | `qwen3:4b`; must match an installed model tag. |
 | `DEVINAH_DEPENDENCY_TIMEOUT_SECONDS` | `3`; timeout for dependency checks. |
 | `DEVINAH_CORS_ORIGINS` | JSON list of allowed frontend origins; see `backend/.env.example`. |
+| `DEVINAH_LIBRARY_DIR` | `data/knowledge_base`; the owner's existing PDFs and uploads. |
+| `DEVINAH_LIBRARY_OWNER` | `monika`; the existing or provisioned account that can access the knowledge base. |
+| `DEVINAH_OWNER_PASSWORD_HASH` | Optional server secret to create the owner on first boot. Existing passwords take precedence. |
+| `DEVINAH_STATE_DIR` | `data/.devinah`; SQLite database, API-key encryption key, other users' PDFs, and parse caches. Ignored by git. |
+| `DEVINAH_INDEX_ON_STARTUP` | `true`; parse the library in the background when the API starts. |
+| `DEVINAH_INDEX_WORKERS` | `4`; parallel PDF parsing processes for the first index. |
+| `DEVINAH_ALLOW_REGISTRATION` | `true`; set `false` to close public waitlist submissions. |
+| `DEVINAH_SESSION_DAYS` | `14`; how long a sign-in lasts. |
+| `DEVINAH_LLM_TIMEOUT_SECONDS` | `180`; timeout for one language-model request (local models can be slow). |
+
+Back up the state directory and the owner's PDF directory together. The state directory holds the waitlist, other users' PDFs, and the encryption file needed to read saved keys. The default Ollama model in Profile settings comes from `DEVINAH_OLLAMA_MODEL`.
 
 The database credentials supplied here are for local development. Keep Compose and backend settings consistent if changing them. Never place credentials in frontend configuration.
 
@@ -237,6 +286,8 @@ Vite forwards `/api` requests to `http://127.0.0.1:8000`. To change that target,
 | Ollama is unavailable | Run `ollama list`; start `ollama serve` if needed. |
 | Missing model | Pull the exact model named in `DEVINAH_OLLAMA_MODEL`. |
 | UI reports API unavailable | Check the backend terminal and `/api/health`; verify the proxy target. |
+| A paper's title or first author is wrong | Titles come from the largest text on page 1, then PDF metadata, then the filename. Rename the file to `Surname_Given_Year_Title.pdf`; the index refreshes when files change. |
+| Claude/ChatGPT key rejected | Use **Check key and list models** in Profile settings. |
 | Port already in use | Check for an existing application instance before starting another. |
 | Permission denied / `EPERM` in an agent session | Run the commands in your own terminal or configure appropriate execution permissions. |
 
@@ -247,23 +298,24 @@ For a prerequisite report, run `python3 scripts/check_environment.py` from the r
 ```text
 backend/
   src/devinah/
-    api/          # HTTP routes
-    core/         # Settings, lifecycle, dependency checks
+    api/          # HTTP routes: auth, papers, study workflows, settings, health
+    core/         # Settings, SQLite store, password hashing and key encryption, readiness
     schemas/      # Typed records and API contracts
-    storage/      # Planned database and file persistence
-    ingestion/    # Planned parsing, normalization, chunking
-    retrieval/    # Planned dense/hybrid retrieval and reranking
-    generation/   # Planned local generation and citation checks
-    workflows/    # Planned research and audit workflows
+    storage/      # Planned PostgreSQL evidence catalog
+    ingestion/    # PyMuPDF parsing: structure, captions, tables, references, chunks
+    nlp/          # Tokenizing, topics (NMF), TextRank, glossary, intent classifier
+    retrieval/    # Library index and cache, BM25 search, LSA similarity, citation links
+    generation/   # Ollama/Claude/OpenAI clients; grounded prompts and citation checks
+    workflows/    # Ask, explain, compare, flashcards, reproducibility audit, checklist
   migrations/     # Planned database schema migrations
-  tests/          # Unit/integration tests and fixtures
+  tests/          # Unit/integration tests; conftest.py builds synthetic PDFs
 frontend/
   src/
-    components/   # Reusable interface elements
-    features/     # Workflow screens
-    lib/          # API client
+    components/   # Shared interface pieces (citations, status marks)
+    features/     # Screens: auth, library, paper (tabs), compare, topics, settings
+    lib/          # API client, hash routing, text/export helpers
     types/        # Frontend contracts
-  tests/          # API-client tests
+  tests/          # Routing, export and API-client tests
   public/         # Static assets
 evaluation/       # Planned corpus metadata, annotations, metrics, results
 scripts/          # Development utilities
@@ -296,17 +348,17 @@ The next milestone is a **traceable paper catalog and evidence data model**. Thi
 - Existing health endpoints, the current UI, and current tests still work; new unit and real-database integration tests pass.
 - Commands and design decisions remain in this README. Source PDFs stay ignored.
 
-The milestone after this is **PDF ingestion and indexing**: add Docling/PyMuPDF, preserve sections/tables/pages, implement fixed-size and section-aware chunking, and compute local BGE embeddings. Once ingestion is validated, connect vector retrieval and Ollama for the first cited Q&A workflow.
+PyMuPDF ingestion with sections, tables and pages, and section-aware chunking, already exist in `ingestion/pdf.py` (parse cache keyed by file name, size, modification time and `PARSER_VERSION`). The catalog work should store those records rather than re-implement parsing.
 
 ## Later milestones
 
-1. Baseline Q&A with fixed-size chunks, vector retrieval, and inspectable citations.
-2. Section-aware hybrid retrieval with local reranking and comparable baseline settings.
-3. Summaries, explanations, paper comparisons, and flashcards.
-4. Reproducibility audits with `verified`, `ambiguous`, `contradictory`, and `not_found` fields, plus editable checklists separating reported settings from proposed defaults.
-5. Evaluation of retrieval, answers, citations, extracted fields, missing-detail flags, latency, and checklist usefulness. Keep prompt development separate from held-out reporting.
+First versions of Q&A with checked citations, summaries, explanations, comparisons, flashcards, reproducibility audits and editable checklists are implemented (see **What works now**). Remaining:
 
-The planned stack adds Docling/PyMuPDF and local BGE embedding/reranking models to the current FastAPI, Pydantic, PostgreSQL/pgvector, Ollama/Qwen3, React/Vite, and TypeScript foundation. Cloud deployment, paid APIs, foundation-model training, automated reproduction experiments, and execution of third-party repository code are outside the initial scope.
+1. Dense retrieval (local BGE embeddings in pgvector) alongside BM25, with local reranking and comparable baseline settings.
+2. Move the parse cache and checklists into the PostgreSQL evidence catalog.
+3. Evaluation of retrieval, answers, citations, extracted fields, missing-detail flags, latency, and checklist usefulness. Keep prompt development separate from held-out reporting. The audit's rule-based labels are a baseline for that evaluation.
+
+Claude and ChatGPT are optional, bring-your-own-key providers; the default runs with no model and no network calls. Cloud deployment, foundation-model training, automated reproduction experiments, and execution of third-party repository code are outside the initial scope.
 
 ## Contribution workflow
 

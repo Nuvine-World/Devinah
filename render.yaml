@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: devinah-api
+    runtime: docker
+    plan: free
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DEVINAH_ALLOW_REGISTRATION
+        value: "true"
+      # Set to your frontend origin(s) as a JSON list, e.g. ["https://devinah.example.com"]
+      - key: DEVINAH_CORS_ORIGINS
+        sync: false
+      - key: DEVINAH_OWNER_PASSWORD_HASH
+        sync: false

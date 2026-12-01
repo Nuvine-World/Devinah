@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Keep frontend utilities; the repository Python template ignores lib/.
+!src/lib/
+!src/lib/**

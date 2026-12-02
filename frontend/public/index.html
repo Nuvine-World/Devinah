@@ -4,151 +4,819 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Devinah · Research presentation</title>
 <style>
-:root{color-scheme:dark;--paper:#f1eadc;--ink:#1c1a16;--muted:#b9afa0;--accent:#eca78b;--line:#534b40}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:clamp(16px,2.15vw,31px)/1.4 system-ui,sans-serif}main{min-height:100dvh;display:grid;align-items:center;padding:6vh 8vw 100px}section{width:min(100%,1320px);margin:auto}section[hidden]{display:none}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04;margin:.25em 0 .45em}h1{font-size:clamp(65px,13vw,210px);letter-spacing:-.07em}h2{font-size:clamp(35px,6vw,90px);letter-spacing:-.045em}p,ul,ol{margin:.5em 0}li+li{margin-top:.32em}a{color:var(--accent)}.eyebrow,figcaption,small{color:var(--accent);font:600 .57em/1.5 system-ui;letter-spacing:.12em;text-transform:uppercase}.lead{max-width:34ch;color:var(--muted);font-size:1.15em}.take{border-top:1px solid var(--line);margin-top:1.1em;padding-top:.65em;color:var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}.formula{font:1.15em Georgia,serif;padding:.65em 0;border-block:1px solid var(--line);overflow-wrap:anywhere}.stats{display:flex;gap:1.1em;flex-wrap:wrap}.stats b{display:block;color:var(--accent);font:2em Georgia,serif}table{border-collapse:collapse;width:100%;font-size:.85em}td,th{padding:.4em;text-align:left;border-bottom:1px solid var(--line)}footer{position:fixed;inset:auto 0 0;background:#151410;border-top:1px solid var(--line);padding:.55rem 3vw;display:flex;gap:.45rem;align-items:center;font:14px system-ui;z-index:2}progress{width:100%;height:4px;position:absolute;left:0;top:-3px;accent-color:var(--accent)}button,select{font:inherit;background:#29251f;color:inherit;border:1px solid var(--line);border-radius:4px;padding:.55em;cursor:pointer}select{max-width:36vw}button:disabled{opacity:.45;cursor:default}#count{margin-left:auto;white-space:nowrap}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}blockquote{border-left:2px solid var(--accent);padding-left:.7em;margin:.7em 0}cite{color:var(--muted);font-size:.7em}@media(max-width:640px){.grid{grid-template-columns:1fr;gap:1em}main{padding:5vh 6vw 80px}.stats{font-size:.85em}}@media print{@page{size:landscape;margin:12mm}body{background:white;color:black;font-size:18pt}main{display:block;padding:0}section,section[hidden]{display:block;break-after:page}section:last-child{break-after:auto}footer{display:none}.lead,.take,.eyebrow,small,a,cite,.stats b{color:#713e2e}}
+  :root {
+    color-scheme: dark;
+    --paper: #f1eadc;
+    --ink: #1c1a16;
+    --muted: #b9afa0;
+    --accent: #eca78b;
+    --line: #534b40
+  }
+
+  * {
+    box-sizing: border-box
+  }
+
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font: clamp(16px, 2.15vw, 31px)/1.4 system-ui, sans-serif
+  }
+
+  main {
+    min-height: 100dvh;
+    display: grid;
+    align-items: center;
+    padding: 6vh 8vw 100px
+  }
+
+  section {
+    width: min(100%, 1320px);
+    margin: auto
+  }
+
+  section[hidden] {
+    display: none
+  }
+
+  h1,
+  h2 {
+    font-family: Georgia, serif;
+    font-weight: 500;
+    line-height: 1.04;
+    margin: .25em 0 .45em
+  }
+
+  h1 {
+    font-size: clamp(65px, 13vw, 210px);
+    letter-spacing: -.07em
+  }
+
+  h2 {
+    font-size: clamp(35px, 6vw, 90px);
+    letter-spacing: -.045em
+  }
+
+  p,
+  ul,
+  ol {
+    margin: .5em 0
+  }
+
+  li+li {
+    margin-top: .32em
+  }
+
+  a {
+    color: var(--accent)
+  }
+
+  .eyebrow,
+  figcaption,
+  small {
+    color: var(--accent);
+    font: 600 .57em/1.5 system-ui;
+    letter-spacing: .12em;
+    text-transform: uppercase
+  }
+
+  .lead {
+    max-width: 34ch;
+    color: var(--muted);
+    font-size: 1.15em
+  }
+
+  .take {
+    border-top: 1px solid var(--line);
+    margin-top: 1.1em;
+    padding-top: .65em;
+    color: var(--accent)
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4vw;
+    align-items: center
+  }
+
+  .formula {
+    font: 1.15em Georgia, serif;
+    padding: .65em 0;
+    border-block: 1px solid var(--line);
+    overflow-wrap: anywhere
+  }
+
+  .stats {
+    display: flex;
+    gap: 1.1em;
+    flex-wrap: wrap
+  }
+
+  .stats b {
+    display: block;
+    color: var(--accent);
+    font: 2em Georgia, serif
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: .85em
+  }
+
+  td,
+  th {
+    padding: .4em;
+    text-align: left;
+    border-bottom: 1px solid var(--line)
+  }
+
+  footer {
+    position: fixed;
+    inset: auto 0 0;
+    background: #151410;
+    border-top: 1px solid var(--line);
+    padding: .55rem 3vw;
+    display: flex;
+    gap: .45rem;
+    align-items: center;
+    font: 14px system-ui;
+    z-index: 2
+  }
+
+  progress {
+    width: 100%;
+    height: 4px;
+    position: absolute;
+    left: 0;
+    top: -3px;
+    accent-color: var(--accent)
+  }
+
+  button,
+  select {
+    font: inherit;
+    background: #29251f;
+    color: inherit;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: .55em;
+    cursor: pointer
+  }
+
+  select {
+    max-width: 36vw
+  }
+
+  button:disabled {
+    opacity: .45;
+    cursor: default
+  }
+
+  #count {
+    margin-left: auto;
+    white-space: nowrap
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px
+  }
+
+  blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: .7em;
+    margin: .7em 0
+  }
+
+  cite {
+    color: var(--muted);
+    font-size: .7em
+  }
+
+  @media(max-width:640px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 1em
+    }
+
+    main {
+      padding: 5vh 6vw 80px
+    }
+
+    .stats {
+      font-size: .85em
+    }
+  }
+
+  @media print {
+    @page {
+      size: landscape;
+      margin: 12mm
+    }
+
+    body {
+      background: white;
+      color: black;
+      font-size: 18pt
+    }
+
+    main {
+      display: block;
+      padding: 0
+    }
+
+    section,
+    section[hidden] {
+      display: block;
+      break-after: page
+    }
+
+    section:last-child {
+      break-after: auto
+    }
+
+    footer {
+      display: none
+    }
+
+    .lead,
+    .take,
+    .eyebrow,
+    small,
+    a,
+    cite,
+    .stats b {
+      color: #713e2e
+    }
+  }
 </style>
 <style>
-:root{--blue:#315d83;--paper-ink:#181818}.problem-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:4vw}.paper-stack{position:relative;min-height:10em}.paper-card{position:absolute;background:#fff;color:var(--paper-ink);border:1px solid #bdb9b0;box-shadow:0 13px 28px #0007;padding:.7em .8em;width:78%;font:clamp(10px,1vw,15px)/1.28 Georgia,serif}.paper-card:nth-child(1){transform:rotate(-5deg);top:.5em;left:1em}.paper-card:nth-child(2){transform:rotate(3deg);top:1.8em;left:3.1em}.paper-card:nth-child(3){transform:rotate(-1deg);top:3.2em;left:1.8em}.paper-card b{display:block;font-size:1.12em;border-bottom:1px solid #222;padding-bottom:.25em;margin-bottom:.35em}.paper-card mark{background:#ffe494;padding:0 .1em}.versus{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:.8em}.versus article{background:var(--ink);padding:.75em}.versus h3{color:var(--accent);font-family:Georgia,serif}.versus p{font-size:.72em;color:var(--muted)}.best{box-shadow:inset 0 3px var(--accent)}.paper-method{background:#f8f7f2;color:var(--paper-ink);box-shadow:0 20px 50px #0008;padding:clamp(20px,3vw,46px);font-family:Georgia,serif;position:relative}.paper-method:before{content:"DEVINAH · METHODS NOTE";display:block;text-align:center;font:bold .45em system-ui;letter-spacing:.18em;border-bottom:2px solid #111;padding-bottom:.7em;margin-bottom:1em}.paper-method h2{font-size:clamp(28px,4.1vw,62px);letter-spacing:-.025em;text-align:center;margin:.1em 0 .25em}.paper-method .authors{text-align:center;font-size:.55em;margin-bottom:1.25em}.method-cols{display:grid;grid-template-columns:.85fr 1.15fr;gap:2em;align-items:start}.abstract{font-size:.6em;text-align:justify}.abstract h3,.method-figure h3{font:700 1.25em Georgia,serif;text-align:center;margin:.2em}.pipeline{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:.35em;margin:.8em 0}.pipeline .node{border:1.5px solid #111;padding:.7em .45em;text-align:center;background:white;font:bold .55em system-ui}.pipeline .node strong{display:block;color:var(--blue);font:700 1.65em Georgia,serif}.pipeline .arrow{font-size:1.2em}.rank-bars{display:grid;gap:.35em;margin:.7em 0}.rank-bars div{display:grid;grid-template-columns:4.5em 1fr 2.2em;align-items:center;gap:.45em;font:.48em system-ui}.rank-bars i{display:block;height:.65em;background:var(--blue)}.rank-bars div:nth-child(2) i{width:72%;opacity:.7}.rank-bars div:nth-child(3) i{width:45%;opacity:.45}.caption{font-size:.47em;line-height:1.35;border-top:1px solid #aaa;padding-top:.55em}@media(max-width:760px){.problem-grid,.method-cols{grid-template-columns:1fr}.versus{grid-template-columns:1fr}.paper-stack{display:none}.paper-method{font-size:16px}.pipeline{grid-template-columns:1fr}.pipeline .arrow{transform:rotate(90deg);text-align:center}}
+  :root {
+    --blue: #315d83;
+    --paper-ink: #181818
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 4vw
+  }
+
+  .paper-stack {
+    position: relative;
+    min-height: 10em
+  }
+
+  .paper-card {
+    position: absolute;
+    background: #fff;
+    color: var(--paper-ink);
+    border: 1px solid #bdb9b0;
+    box-shadow: 0 13px 28px #0007;
+    padding: .7em .8em;
+    width: 78%;
+    font: clamp(10px, 1vw, 15px)/1.28 Georgia, serif
+  }
+
+  .paper-card:nth-child(1) {
+    transform: rotate(-5deg);
+    top: .5em;
+    left: 1em
+  }
+
+  .paper-card:nth-child(2) {
+    transform: rotate(3deg);
+    top: 1.8em;
+    left: 3.1em
+  }
+
+  .paper-card:nth-child(3) {
+    transform: rotate(-1deg);
+    top: 3.2em;
+    left: 1.8em
+  }
+
+  .paper-card b {
+    display: block;
+    font-size: 1.12em;
+    border-bottom: 1px solid #222;
+    padding-bottom: .25em;
+    margin-bottom: .35em
+  }
+
+  .paper-card mark {
+    background: #ffe494;
+    padding: 0 .1em
+  }
+
+  .versus {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-top: .8em
+  }
+
+  .versus article {
+    background: var(--ink);
+    padding: .75em
+  }
+
+  .versus h3 {
+    color: var(--accent);
+    font-family: Georgia, serif
+  }
+
+  .versus p {
+    font-size: .72em;
+    color: var(--muted)
+  }
+
+  .best {
+    box-shadow: inset 0 3px var(--accent)
+  }
+
+  .paper-method {
+    background: #f8f7f2;
+    color: var(--paper-ink);
+    box-shadow: 0 20px 50px #0008;
+    padding: clamp(20px, 3vw, 46px);
+    font-family: Georgia, serif;
+    position: relative
+  }
+
+  .paper-method:before {
+    content: "DEVINAH · METHODS NOTE";
+    display: block;
+    text-align: center;
+    font: bold .45em system-ui;
+    letter-spacing: .18em;
+    border-bottom: 2px solid #111;
+    padding-bottom: .7em;
+    margin-bottom: 1em
+  }
+
+  .paper-method h2 {
+    font-size: clamp(28px, 4.1vw, 62px);
+    letter-spacing: -.025em;
+    text-align: center;
+    margin: .1em 0 .25em
+  }
+
+  .paper-method .authors {
+    text-align: center;
+    font-size: .55em;
+    margin-bottom: 1.25em
+  }
+
+  .method-cols {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 2em;
+    align-items: start
+  }
+
+  .abstract {
+    font-size: .6em;
+    text-align: justify
+  }
+
+  .abstract h3,
+  .method-figure h3 {
+    font: 700 1.25em Georgia, serif;
+    text-align: center;
+    margin: .2em
+  }
+
+  .pipeline {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: .35em;
+    margin: .8em 0
+  }
+
+  .pipeline .node {
+    border: 1.5px solid #111;
+    padding: .7em .45em;
+    text-align: center;
+    background: white;
+    font: bold .55em system-ui
+  }
+
+  .pipeline .node strong {
+    display: block;
+    color: var(--blue);
+    font: 700 1.65em Georgia, serif
+  }
+
+  .pipeline .arrow {
+    font-size: 1.2em
+  }
+
+  .rank-bars {
+    display: grid;
+    gap: .35em;
+    margin: .7em 0
+  }
+
+  .rank-bars div {
+    display: grid;
+    grid-template-columns: 4.5em 1fr 2.2em;
+    align-items: center;
+    gap: .45em;
+    font: .48em system-ui
+  }
+
+  .rank-bars i {
+    display: block;
+    height: .65em;
+    background: var(--blue)
+  }
+
+  .rank-bars div:nth-child(2) i {
+    width: 72%;
+    opacity: .7
+  }
+
+  .rank-bars div:nth-child(3) i {
+    width: 45%;
+    opacity: .45
+  }
+
+  .caption {
+    font-size: .47em;
+    line-height: 1.35;
+    border-top: 1px solid #aaa;
+    padding-top: .55em
+  }
+
+  @media(max-width:760px) {
+
+    .problem-grid,
+    .method-cols {
+      grid-template-columns: 1fr
+    }
+
+    .versus {
+      grid-template-columns: 1fr
+    }
+
+    .paper-stack {
+      display: none
+    }
+
+    .paper-method {
+      font-size: 16px
+    }
+
+    .pipeline {
+      grid-template-columns: 1fr
+    }
+
+    .pipeline .arrow {
+      transform: rotate(90deg);
+      text-align: center
+    }
+  }
 </style>
-<style>.method-slide>h2{font-size:clamp(32px,4.4vw,68px);margin:.18em 0 .3em}.method-slide .paper-method{padding-block:clamp(16px,2.2vw,30px)}</style>
+<style>
+  .method-slide>h2 {
+    font-size: clamp(32px, 4.4vw, 68px);
+    margin: .18em 0 .3em
+  }
+
+  .method-slide .paper-method {
+    padding-block: clamp(16px, 2.2vw, 30px)
+  }
+</style>
 <main id="deck" aria-label="Devinah presentation">
-<section data-group="Title and outline">
-<div class="eyebrow">Research project</div><h1>Devinah</h1><p class="lead">An evidence-grounded AI assistant for understanding and reproducing research</p>
-</section>
-<section data-group="Title and outline" hidden>
-<div class="eyebrow">Title and outline</div><h2>Talk outline</h2>
-<ol><li>Introduction and motivation</li><li>Literature review</li><li>Solution and app walkthrough</li><li>Experimental evidence and evaluation design</li><li>Conclusion and future directions</li><li>Back-up slides</li></ol>
-</section>
-<section data-group="Introduction and motivation" hidden>
-<div class="eyebrow">Introduction and motivation</div><h2>Reading a paper is only the first step</h2>
-<div class="problem-grid"><div><p class="lead">A thesis can require dozens—or hundreds—of papers. Even after reading them, the details blur together.</p><ul><li>Which paper used which dataset, split, optimizer or metric?</li><li>Was a fact stated by the authors, inferred, or never reported?</li><li>Where was that detail—main text, table, appendix, or another paper?</li></ul></div><div class="paper-stack" aria-label="A stack of research-paper notes"><div class="paper-card"><b>Paper 17 · Method</b>Dataset split reported in Appendix C.</div><div class="paper-card"><b>Paper 42 · Training</b><mark>Learning rate?</mark> Three values appear.</div><div class="paper-card"><b>Paper 68 · Results</b>Strong metric—but under which protocol?</div></div></div>
-<p class="take">Inspiration: turn a growing PDF folder into a memory system whose answers always lead back to the page.</p>
-</section>
-<section data-group="Literature review" hidden>
-<div class="eyebrow">Literature review</div><h2>Scientific question answering</h2>
-<p class="lead">Prior work provides benchmarks for evidence retrieval and systems for literature synthesis.</p>
-<table><thead><tr><th>Prior work</th><th>What it contributes</th></tr></thead><tbody>
-<tr><td><a href="https://aclanthology.org/2021.naacl-main.365/">QASPER · Dasigi et al. (2021)</a></td><td>5,049 questions over 1,585 NLP papers, with answers and supporting evidence.</td></tr>
-<tr><td><a href="https://arxiv.org/abs/2409.13740">PaperQA2 · Skarlinski et al. (2024)</a></td><td>Retrieval and synthesis across scientific literature.</td></tr>
-</tbody></table>
-<p class="take">Devinah’s contribution is the integration of study tools, a field-level audit and an editable reproduction checklist.</p>
-</section>
-<section data-group="Solution" hidden>
-<div class="eyebrow">Solution · Overview</div><h2>One PDF library supports two workflows</h2>
-<div class="grid"><div><h3>Read and learn</h3><p>Search the library, browse topics, ask cited questions, summarize papers, explain terms, compare papers and export flashcards.</p></div><div><h3>Plan a reproduction</h3><p>Extract settings with source pages, flag evidence gaps and save or export an editable checklist.</p></div></div>
-<p class="take">Both workflows use passages that retain their document, section and PDF page.</p>
-</section>
-<section class="method-slide" data-group="Solution" hidden>
-<div class="eyebrow">Solution · Details</div><h2>Passage ranking with BM25</h2>
-<div class="paper-method"><h2>Evidence before generation</h2><p class="authors">A resource-aware retrieval design for thesis-scale paper reading</p><div class="method-cols"><div class="abstract"><h3>Abstract</h3><p><i>Devinah does not ask a large model to remember an entire library.</i> It first parses each PDF into page-linked passages, classifies the user’s intent, and retrieves the passages most relevant to the question. The answer is then quoted directly or, optionally, rewritten by a model with citation checks.</p><p><b>Design goal.</b> Useful answers on ordinary hardware, with uncertainty visible and every claim traceable.</p></div><div class="method-figure"><h3>1. Retrieval pipeline</h3><div class="pipeline" aria-label="PDF pages flow to structured passages, ranked evidence, and a cited answer"><div class="node"><strong>01</strong>PDF pages</div><div class="arrow">→</div><div class="node"><strong>02</strong>Ranked passages</div><div class="arrow">→</div><div class="node"><strong>03</strong>Cited answer</div></div><div class="rank-bars" aria-label="Illustrative passage ranking"><div><span>Methods · p.11</span><i style="width:94%"></i><b>.94</b></div><div><span>Appendix · p.14</span><i></i><b>.72</b></div><div><span>Results · p.8</span><i></i><b>.45</b></div></div><p class="caption"><b>Figure 1.</b> BM25 supplies the ranking logic; the interface shows the result as an evidence trail instead of asking the audience to decode the full equation.</p></div></div></div>
-</section>
-<section data-group="Solution" hidden>
-<div class="eyebrow">Solution · Why this tool</div><h2>Built for a thesis library, not a single chat</h2>
-<div class="versus"><article><h3>General Google LLM</h3><p>Strong general explanations, but answers may mix outside knowledge with the paper and require uploading context again.</p></article><article><h3>Notebook-style AI</h3><p>Useful source-grounded summaries and Q&amp;A, but not designed to audit reproducibility fields or turn missing settings into an editable plan.</p></article><article class="best"><h3>Devinah</h3><p>Persistent local library, page-linked evidence, cross-paper study tools, explicit “not found” states, and a reproducibility checklist that separates reported facts from assumptions.</p></article></div>
-<p class="take">The advantage is not a larger model. It is a narrower, inspectable workflow for remembering, comparing, and reproducing research.</p>
-</section>
-<section data-group="Solution" hidden>
-<div class="eyebrow">Solution · Details and summary</div><h2>The audit records uncertainty</h2>
-<p>Rules and phrase matching extract datasets, architecture, preprocessing, training settings and evaluation protocols.</p>
-<table><tbody><tr><th>Verified</th><td>The app finds a reported value and sees no conflicting evidence.</td></tr><tr><th>Ambiguous</th><td>The evidence leaves the setting unclear.</td></tr><tr><th>Contradictory</th><td>Candidate sources give conflicting values.</td></tr><tr><th>Not found</th><td>The audit extracts no value for that field.</td></tr></tbody></table>
-<p class="take">The editable checklist distinguishes author-reported settings from suggested assumptions.</p>
-</section>
-<section data-group="Experimental results" hidden>
-<div class="eyebrow">Experimental results · Live app observation</div><h2>TransFusion case study</h2>
-<p>The library showed 199 PDFs. We opened TransFusion and ran its audit in NLP-only mode.</p>
-<div class="stats" aria-label="21 fields, grouped by app-assigned status"><div><b>15</b>Verified</div><div><b>2</b>Ambiguous</div><div><b>1</b>Contradictory</div><div><b>3</b>Not found</div></div>
-<p>The audit surfaced AdamW and a maximum learning rate of 0.001, both linked to PDF page 11.</p>
-<p class="take">The 21 field labels describe the app’s output for one paper. <a href="http://127.0.0.1:5173/#/paper/6dcfe656458bc00768ce557602b69cbeeb31edd39126dc576885e286e7393036/audit">Open the live audit</a></p>
-</section>
-<section data-group="Experimental results" hidden>
-<div class="eyebrow">Experimental results · Failure case</div><h2>Q&amp;A found evidence the audit missed</h2>
-<div class="grid"><div><small>Ask · Datasets</small><blockquote>“This dataset consists of 798 scenes for training and 202 scenes for validation.”</blockquote><cite>TransFusion, physical PDF page 6</cite></div><div><small>Audit · Dataset split</small><p>The same paper’s train / validation / test split field displayed “Not found” and offered the official dataset split as a suggested default.</p></div></div>
-<p class="take">This mismatch motivates a dedicated evaluation of false missing-field flags and fallback evidence retrieval.</p>
-</section>
-<section data-group="Experimental results" hidden>
-<div class="eyebrow">Experimental results · Proposed evaluation</div><h2>Retrieval and audit benchmarks</h2>
-<p>Compare fixed-size vector retrieval with section-aware hybrid retrieval and reranking on identical queries. Include current BM25 as an application baseline.</p>
-<table><tbody><tr><th>QASPER</th><td>Recall@k, MRR, answer correctness and citation support.</td></tr><tr><th>Expert audit subset</th><td>Field precision, recall and F₁. Score missing flags separately.</td></tr><tr><th>Checklist review</th><td>Expert ratings for accuracy, actionability and handling of assumptions.</td></tr></tbody></table>
-<p class="take">The live demo establishes workflow behavior. Corpus-level benchmark scores are pending.</p>
-</section>
-<section data-group="Conclusion and future directions" hidden>
-<div class="eyebrow">Conclusion and future directions</div><h2>Evidence supports human review</h2>
-<p>Devinah links paper-reading tools to an audit and an editable implementation plan.</p>
-<ul><li>Annotate a held-out sensor-fusion and ML subset and measure field accuracy against expert judgments.</li><li>Test section-aware hybrid retrieval and reranking. Report evidence quality alongside latency and resource use.</li><li>Improve table extraction and reconcile evidence found by Q&amp;A with missing flags from the audit.</li><li>Explore repository analysis and experiment tracking as future extensions.</li></ul>
-<p class="take">The next milestone is measuring how reliably the app turns source passages into actionable reproduction steps.</p>
-</section>
-<section data-group="Back-up slides" hidden>
-<div class="eyebrow">Back-up · Evaluation metrics</div><h2>How the benchmark scores evidence</h2>
-<p class="formula">Recall@k = (1/N) ∑<sub>i</sub> |R<sub>i,k</sub> ∩ G<sub>i</sub>| / |G<sub>i</sub>|</p>
-<p>R<sub>i,k</sub> is the top-k retrieved set and G<sub>i</sub> is the gold evidence set. Average over the N queries with gold evidence.</p>
-<p class="formula">MRR = (1/N) ∑<sub>i</sub> 1/r<sub>i</sub> &nbsp;&nbsp; F₁ = 2PR/(P+R)</p>
-<p>Use zero reciprocal rank when no relevant item is retrieved. P and R are precision and recall for the audit task.</p>
-</section>
-<section data-group="Back-up slides" hidden>
-<div class="eyebrow">Back-up · Implementation and scope</div><h2>Current stack and evaluation limits</h2>
-<ul><li><b>Compute:</b> a useful local Ollama model exceeded the laptop resources available for this project, so the core workflow cannot depend on large-model inference.</li><li><b>Deployment:</b> Vercel can serve the Vite frontend, but not the Python indexing backend, long-running PDF processing, or durable uploaded-paper storage by itself.</li><li><b>Evidence coverage:</b> scanned PDFs, complex tables and inconsistent reporting can still hide a relevant setting.</li><li><b>Evaluation scope:</b> corpus-level accuracy is not yet established; the current case study demonstrates behavior, not general performance.</li></ul>
-<p class="take">These are project constraints, not just technical footnotes: they define what can be claimed today and why human review remains part of the workflow.</p>
-</section>
+  <section data-group="Title and outline">
+    <div class="eyebrow">Research project</div>
+    <h1>Devinah</h1>
+    <p class="lead">An evidence-grounded AI assistant for understanding and reproducing research</p>
+  </section>
+  <section data-group="Title and outline" hidden>
+    <div class="eyebrow">Title and outline</div>
+    <h2>Talk outline</h2>
+    <ol>
+      <li>Introduction and motivation</li>
+      <li>Literature review</li>
+      <li>Solution and app walkthrough</li>
+      <li>Experimental evidence and evaluation design</li>
+      <li>Conclusion and future directions</li>
+    </ol>
+  </section>
+  <section data-group="Introduction and motivation" hidden>
+    <div class="eyebrow">Introduction and motivation</div>
+    <h2>Reading a paper is only the first step</h2>
+    <div class="problem-grid">
+      <div>
+        <p class="lead">A thesis can require dozens—or hundreds—of papers. Even after reading them, the details blur
+          together.</p>
+        <ul>
+          <li>Which paper used which dataset, split, optimizer or metric?</li>
+          <li>Was a fact stated by the authors, inferred, or never reported?</li>
+          <li>Where was that detail—main text, table, appendix, or another paper?</li>
+        </ul>
+      </div>
+      <div class="paper-stack" aria-label="A stack of research-paper notes">
+        <div class="paper-card"><b>Paper 17 · Method</b>Dataset split reported in Appendix C.</div>
+        <div class="paper-card"><b>Paper 42 · Training</b><mark>Learning rate?</mark> Three values appear.</div>
+        <div class="paper-card"><b>Paper 68 · Results</b>Strong metric—but under which protocol?</div>
+      </div>
+    </div>
+    <p class="take">Inspiration: turn a growing PDF folder into a memory system whose answers always lead back to the
+      page.</p>
+  </section>
+  <section data-group="Literature review" hidden>
+    <div class="eyebrow">Literature review</div>
+    <h2>Scientific question answering</h2>
+    <p class="lead">Prior work provides benchmarks for evidence retrieval and systems for literature synthesis.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Prior work</th>
+          <th>What it contributes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://aclanthology.org/2021.naacl-main.365/">QASPER · Dasigi et al. (2021)</a></td>
+          <td>5,049 questions over 1,585 NLP papers, with answers and supporting evidence.</td>
+        </tr>
+        <tr>
+          <td><a href="https://arxiv.org/abs/2409.13740">PaperQA2 · Skarlinski et al. (2024)</a></td>
+          <td>Retrieval and synthesis across scientific literature.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="take">Devinah’s contribution is the integration of study tools, a field-level audit and an editable
+      reproduction checklist.</p>
+  </section>
+  <section data-group="Solution" hidden>
+    <div class="eyebrow">Solution · Overview</div>
+    <h2>One PDF library supports two workflows</h2>
+    <div class="grid">
+      <div>
+        <h3>Read and learn</h3>
+        <p>Search the library, browse topics, ask cited questions, summarize papers, explain terms, compare papers and
+          export flashcards.</p>
+      </div>
+      <div>
+        <h3>Plan a reproduction</h3>
+        <p>Extract settings with source pages, flag evidence gaps and save or export an editable checklist.</p>
+      </div>
+    </div>
+    <p class="take">Both workflows use passages that retain their document, section and PDF page.</p>
+  </section>
+  <section class="method-slide" data-group="Solution" hidden>
+    <div class="eyebrow">Solution · Details</div>
+    <h2>Passage ranking with BM25</h2>
+    <div class="paper-method">
+      <h2>Evidence before generation</h2>
+      <p class="authors">A resource-aware retrieval design for thesis-scale paper reading</p>
+      <div class="method-cols">
+        <div class="abstract">
+          <h3>Abstract</h3>
+          <p><i>Devinah does not ask a large model to remember an entire library.</i> It first parses each PDF into
+            page-linked passages, classifies the user’s intent, and retrieves the passages most relevant to the
+            question. The answer is then quoted directly or, optionally, rewritten by a model with citation checks.</p>
+          <p><b>Design goal.</b> Useful answers on ordinary hardware, with uncertainty visible and every claim
+            traceable.</p>
+        </div>
+        <div class="method-figure">
+          <h3>1. Retrieval pipeline</h3>
+          <div class="pipeline" aria-label="PDF pages flow to structured passages, ranked evidence, and a cited answer">
+            <div class="node"><strong>01</strong>PDF pages</div>
+            <div class="arrow">→</div>
+            <div class="node"><strong>02</strong>Ranked passages</div>
+            <div class="arrow">→</div>
+            <div class="node"><strong>03</strong>Cited answer</div>
+          </div>
+          <div class="rank-bars" aria-label="Illustrative passage ranking">
+            <div><span>Methods · p.11</span><i style="width:94%"></i><b>.94</b></div>
+            <div><span>Appendix · p.14</span><i></i><b>.72</b></div>
+            <div><span>Results · p.8</span><i></i><b>.45</b></div>
+          </div>
+          <p class="caption"><b>Figure 1.</b> BM25 supplies the ranking logic; the interface shows the result as an
+            evidence trail instead of asking the audience to decode the full equation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section data-group="Solution" hidden>
+    <div class="eyebrow">Solution · Why this tool</div>
+    <h2>Built for a thesis library, not a single chat</h2>
+    <div class="versus">
+      <article>
+        <h3>General Google LLM</h3>
+        <p>Strong general explanations, but answers may mix outside knowledge with the paper and require uploading
+          context again.</p>
+      </article>
+      <article>
+        <h3>Notebook-style AI</h3>
+        <p>Useful source-grounded summaries and Q&amp;A, but not designed to audit reproducibility fields or turn
+          missing settings into an editable plan.</p>
+      </article>
+      <article class="best">
+        <h3>Devinah</h3>
+        <p>Persistent local library, page-linked evidence, cross-paper study tools, explicit “not found” states, and a
+          reproducibility checklist that separates reported facts from assumptions.</p>
+      </article>
+    </div>
+    <p class="take">The advantage is not a larger model. It is a narrower, inspectable workflow for remembering,
+      comparing, and reproducing research.</p>
+  </section>
+  <section data-group="Solution" hidden>
+    <div class="eyebrow">Solution · Details and summary</div>
+    <h2>The audit records uncertainty</h2>
+    <p>Rules and phrase matching extract datasets, architecture, preprocessing, training settings and evaluation
+      protocols.</p>
+    <table>
+      <tbody>
+        <tr>
+          <th>Verified</th>
+          <td>The app finds a reported value and sees no conflicting evidence.</td>
+        </tr>
+        <tr>
+          <th>Ambiguous</th>
+          <td>The evidence leaves the setting unclear.</td>
+        </tr>
+        <tr>
+          <th>Contradictory</th>
+          <td>Candidate sources give conflicting values.</td>
+        </tr>
+        <tr>
+          <th>Not found</th>
+          <td>The audit extracts no value for that field.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="take">The editable checklist distinguishes author-reported settings from suggested assumptions.</p>
+  </section>
+  <section data-group="Experimental results" hidden>
+    <div class="eyebrow">Experimental results · Live app observation</div>
+    <h2>TransFusion case study</h2>
+    <p>The library showed 199 PDFs. We opened TransFusion and ran its audit in NLP-only mode.</p>
+    <div class="stats" aria-label="21 fields, grouped by app-assigned status">
+      <div><b>15</b>Verified</div>
+      <div><b>2</b>Ambiguous</div>
+      <div><b>1</b>Contradictory</div>
+      <div><b>3</b>Not found</div>
+    </div>
+    <p>The audit surfaced AdamW and a maximum learning rate of 0.001, both linked to PDF page 11.</p>
+    <p class="take">The 21 field labels describe the app’s output for one paper. <a
+        href="http://127.0.0.1:5173/#/paper/6dcfe656458bc00768ce557602b69cbeeb31edd39126dc576885e286e7393036/audit">Open
+        the live audit</a></p>
+  </section>
+  <section data-group="Experimental results" hidden>
+    <div class="eyebrow">Experimental results · Failure case</div>
+    <h2>Q&amp;A found evidence the audit missed</h2>
+    <div class="grid">
+      <div><small>Ask · Datasets</small>
+        <blockquote>“This dataset consists of 798 scenes for training and 202 scenes for validation.”</blockquote>
+        <cite>TransFusion, physical PDF page 6</cite>
+      </div>
+      <div><small>Audit · Dataset split</small>
+        <p>The same paper’s train / validation / test split field displayed “Not found” and offered the official dataset
+          split as a suggested default.</p>
+      </div>
+    </div>
+    <p class="take">This mismatch motivates a dedicated evaluation of false missing-field flags and fallback evidence
+      retrieval.</p>
+  </section>
+  <section data-group="Experimental results" hidden>
+    <div class="eyebrow">Experimental results · Proposed evaluation</div>
+    <h2>Retrieval and audit benchmarks</h2>
+    <p>Compare fixed-size vector retrieval with section-aware hybrid retrieval and reranking on identical queries.
+      Include current BM25 as an application baseline.</p>
+    <table>
+      <tbody>
+        <tr>
+          <th>QASPER</th>
+          <td>Recall@k, MRR, answer correctness and citation support.</td>
+        </tr>
+        <tr>
+          <th>Expert audit subset</th>
+          <td>Field precision, recall and F₁. Score missing flags separately.</td>
+        </tr>
+        <tr>
+          <th>Checklist review</th>
+          <td>Expert ratings for accuracy, actionability and handling of assumptions.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="take">The live demo establishes workflow behavior. Corpus-level benchmark scores are pending.</p>
+  </section>
+  <section data-group="Conclusion and future directions" hidden>
+    <div class="eyebrow">Conclusion and future directions</div>
+    <h2>Evidence supports human review</h2>
+    <p>Devinah links paper-reading tools to an audit and an editable implementation plan.</p>
+    <ul>
+      <li>Annotate a held-out sensor-fusion and ML subset and measure field accuracy against expert judgments.</li>
+      <li>Test section-aware hybrid retrieval and reranking. Report evidence quality alongside latency and resource use.
+      </li>
+      <li>Improve table extraction and reconcile evidence found by Q&amp;A with missing flags from the audit.</li>
+      <li>Explore repository analysis and experiment tracking as future extensions.</li>
+    </ul>
+    <p class="take">The next milestone is measuring how reliably the app turns source passages into actionable
+      reproduction steps.</p>
+  </section>
+  <section data-group="Back-up slides" hidden>
+    <div class="eyebrow">Back-up · Evaluation metrics</div>
+    <h2>How the benchmark scores evidence</h2>
+    <p class="formula">Recall@k = (1/N) ∑<sub>i</sub> |R<sub>i,k</sub> ∩ G<sub>i</sub>| / |G<sub>i</sub>|</p>
+    <p>R<sub>i,k</sub> is the top-k retrieved set and G<sub>i</sub> is the gold evidence set. Average over the N queries
+      with gold evidence.</p>
+    <p class="formula">MRR = (1/N) ∑<sub>i</sub> 1/r<sub>i</sub> &nbsp;&nbsp; F₁ = 2PR/(P+R)</p>
+    <p>Use zero reciprocal rank when no relevant item is retrieved. P and R are precision and recall for the audit task.
+    </p>
+  </section>
+  <section data-group="Back-up slides" hidden>
+    <div class="eyebrow">Back-up · Implementation and scope</div>
+    <h2>Current stack and evaluation limits</h2>
+    <ul>
+      <li><b>Compute:</b> a useful local Ollama model exceeded the laptop resources available for this project, so the
+        core workflow cannot depend on large-model inference.</li>
+      <li><b>Deployment:</b> Vercel can serve the Vite frontend, but not the Python indexing backend, long-running PDF
+        processing, or durable uploaded-paper storage by itself.</li>
+      <li><b>Evidence coverage:</b> scanned PDFs, complex tables and inconsistent reporting can still hide a relevant
+        setting.</li>
+      <li><b>Evaluation scope:</b> corpus-level accuracy is not yet established; the current case study demonstrates
+        behavior, not general performance.</li>
+    </ul>
+    <p class="take">These are project constraints, not just technical footnotes: they define what can be claimed today
+      and why human review remains part of the workflow.</p>
+  </section>
 </main>
 <footer aria-label="Presentation controls">
-<progress id="progress" aria-label="Slide progress"></progress>
-<button id="previous" aria-label="Previous slide">←</button>
-<button id="next" aria-label="Next slide">→</button>
-<select id="jump" aria-label="Jump to slide"></select>
-<span id="count" aria-live="polite"></span>
-<button id="full">Fullscreen</button>
+  <progress id="progress" aria-label="Slide progress"></progress>
+  <button id="previous" aria-label="Previous slide">←</button>
+  <button id="next" aria-label="Next slide">→</button>
+  <select id="jump" aria-label="Jump to slide"></select>
+  <span id="count" aria-live="polite"></span>
+  <button id="full">Fullscreen</button>
 </footer>
 <script>
-const slides = [...document.querySelectorAll('main section')];
-const ui = Object.fromEntries(['deck','progress','previous','next','jump','count','full'].map(id => [id, document.getElementById(id)]));
-let current = 0;
-let group;
-slides.forEach((slide, i) => {
-  if (group?.label !== slide.dataset.group) {
-    group = document.createElement('optgroup');
-    group.label = slide.dataset.group;
-    ui.jump.append(group);
+  const slides = [...document.querySelectorAll('main section')];
+  const ui = Object.fromEntries(['deck', 'progress', 'previous', 'next', 'jump', 'count', 'full'].map(id => [id, document.getElementById(id)]));
+  let current = 0;
+  let group;
+  slides.forEach((slide, i) => {
+    if (group?.label !== slide.dataset.group) {
+      group = document.createElement('optgroup');
+      group.label = slide.dataset.group;
+      ui.jump.append(group);
+    }
+    group.append(new Option((i + 1) + '. ' + slide.querySelector('h1,h2').textContent, i));
+  });
+  function show(index, updateHash = true) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => { slide.hidden = i !== current; });
+    ui.previous.disabled = current === 0;
+    ui.next.disabled = current === slides.length - 1;
+    ui.jump.value = current;
+    ui.progress.max = slides.length;
+    ui.progress.value = current + 1;
+    ui.count.textContent = (current + 1) + ' / ' + slides.length;
+    if (updateHash) history.replaceState(null, '', '#slide-' + (current + 1));
+    window.scrollTo(0, 0);
   }
-  group.append(new Option((i + 1) + '. ' + slide.querySelector('h1,h2').textContent, i));
-});
-function show(index, updateHash = true) {
-  current = Math.max(0, Math.min(slides.length - 1, index));
-  slides.forEach((slide, i) => { slide.hidden = i !== current; });
-  ui.previous.disabled = current === 0;
-  ui.next.disabled = current === slides.length - 1;
-  ui.jump.value = current;
-  ui.progress.max = slides.length;
-  ui.progress.value = current + 1;
-  ui.count.textContent = (current + 1) + ' / ' + slides.length;
-  if (updateHash) history.replaceState(null, '', '#slide-' + (current + 1));
-  window.scrollTo(0, 0);
-}
-function fromHash() { show(Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1, false); }
-ui.previous.onclick = () => show(current - 1);
-ui.next.onclick = () => show(current + 1);
-ui.jump.onchange = () => show(Number(ui.jump.value));
-ui.full.hidden = !document.fullscreenEnabled;
-ui.full.onclick = async () => {
-  if (document.fullscreenElement) await document.exitFullscreen();
-  else await document.documentElement.requestFullscreen();
-};
-document.addEventListener('fullscreenchange', () => {
-  ui.full.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
-});
-document.addEventListener('keydown', event => {
-  if (event.target.closest?.('input,select,textarea,a,button') || event.altKey || event.ctrlKey || event.metaKey) return;
-  const target = {ArrowRight:current+1, PageDown:current+1, ' ':current+(event.shiftKey?-1:1), ArrowLeft:current-1, PageUp:current-1, Home:0, End:slides.length-1}[event.key];
-  if (target !== undefined) { event.preventDefault(); show(target); }
-});
-let start;
-ui.deck.addEventListener('touchstart', event => { start = event.touches[0]; }, {passive:true});
-ui.deck.addEventListener('touchend', event => {
-  if (!start) return;
-  const end = event.changedTouches[0];
-  const dx = end.clientX - start.clientX;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(end.clientY - start.clientY)) show(current - Math.sign(dx));
-  start = null;
-}, {passive:true});
-window.addEventListener('hashchange', fromHash);
-fromHash();
+  function fromHash() { show(Number(location.hash.match(/^#slide-(\d+)$/)?.[1] || 1) - 1, false); }
+  ui.previous.onclick = () => show(current - 1);
+  ui.next.onclick = () => show(current + 1);
+  ui.jump.onchange = () => show(Number(ui.jump.value));
+  ui.full.hidden = !document.fullscreenEnabled;
+  ui.full.onclick = async () => {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  };
+  document.addEventListener('fullscreenchange', () => {
+    ui.full.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+  });
+  document.addEventListener('keydown', event => {
+    if (event.target.closest?.('input,select,textarea,a,button') || event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = { ArrowRight: current + 1, PageDown: current + 1, ' ': current + (event.shiftKey ? -1 : 1), ArrowLeft: current - 1, PageUp: current - 1, Home: 0, End: slides.length - 1 }[event.key];
+    if (target !== undefined) { event.preventDefault(); show(target); }
+  });
+  let start;
+  ui.deck.addEventListener('touchstart', event => { start = event.touches[0]; }, { passive: true });
+  ui.deck.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(end.clientY - start.clientY)) show(current - Math.sign(dx));
+    start = null;
+  }, { passive: true });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 </script>
+
 </html>

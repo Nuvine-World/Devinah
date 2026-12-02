@@ -1,49 +1,29 @@
 /* Devinah: a reading room for research papers.
-   Paper and ink, one oxblood accent, hairline rules instead of cards. */
+   Light cyan paper, deep twilight ink, one teal-blue accent, hairline rules instead of cards. */
 
 :root {
   color-scheme: light;
-  --paper: #f5f2ea;
-  --sheet: #fbf9f4;
-  --rail: #ebe7dc;
-  --pdf: #e6e1d6;
-  --ink: #1d1c19;
-  --ink-2: #48453d;
-  --ink-3: #777266;
-  --rule: #dbd5c7;
-  --rule-2: #bcb4a1;
-  --accent: #8e2f1d;
-  --wash: #f0e4d9;
-  --mark: #f0e0a0;
-  --ok: #3b6633;
+  /* Palette: deep twilight #03045e, bright teal blue #0077b6, turquoise surf #00b4d8,
+     frosted blue #90e0ef, light cyan #caf0f8. */
+  --paper: #f1fafd;
+  --sheet: #fbfeff;
+  --rail: #e0f5fa;
+  --pdf: #d3edf5;
+  --ink: #03045e;
+  --ink-2: #23507f;
+  --ink-3: #4a6c8c;
+  --rule: #c2e6f0;
+  --rule-2: #90e0ef;
+  --accent: #0077b6;
+  --wash: #caf0f8;
+  --mark: #a6e6f3;
+  --ok: #2f6b3a;
   --warn: #8a5f06;
-  --bad: #a1341d;
-  --muted: #7a7568;
+  --bad: #b3261e;
+  --muted: #5b7a96;
   --serif: "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #1b1a17;
-    --sheet: #22201c;
-    --rail: #161512;
-    --pdf: #121110;
-    --ink: #ebe6da;
-    --ink-2: #c3bcac;
-    --ink-3: #8e8778;
-    --rule: #34312b;
-    --rule-2: #4b463d;
-    --accent: #e3906f;
-    --wash: #3a2b23;
-    --mark: #5b4c1c;
-    --ok: #93c283;
-    --warn: #dbb35c;
-    --bad: #ea8f78;
-    --muted: #8e8778;
-  }
 }
 
 * { box-sizing: border-box; }
